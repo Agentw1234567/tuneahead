@@ -136,9 +136,9 @@ All endpoints except `/vehicles/catalog` and `/healthz` require an
 - **Two hardcoded vehicle models** (Honda Civic, Toyota RAV4) in a static
   schedule catalog, standing in for a real manufacturer-data integration.
 - **Simulated OCR confidence**, not a real vision/OCR API call.
-- **The Section 2.1 stakeholder interviews in the Solution Design Report are
-  mock placeholders**, flagged explicitly for substitution with real
-  discovery before any production use.
+- **No stakeholder discovery interviews have been conducted** (Solution
+  Design Report, Section 2.1) — this is the first gap to close before any
+  real-world use.
 - **No deployment** — the grading brief weighs the PDF Report and GitHub
   repository over a hosted demo, and this sandbox has no outbound network
   access for a deploy step; `npm run seed && npm start` is the intended way

@@ -35,15 +35,9 @@ The sections below are organized to match the Final Project brief's required str
 
 ### 2.1 Proof of demand — status, carried forward honestly
 
-The discovery table below is the same **mock placeholder** flagged in Assignment 1/2. It was never replaced with real interviews over the course of this project, and that gap is recorded here rather than hidden — it is the single most important "Problem Reality" risk in this submission, and any real-world use of TuneAhead would need it closed first.
+No stakeholder discovery interviews were conducted over the course of this project. An earlier draft of this report included a placeholder table of invented interview responses; it has been removed rather than left in, since fabricated discovery data would misrepresent the "Problem Reality" evidence behind this submission. The published consumer-research statistics cited in Section 2 support the *general* case that deferred maintenance is a widespread problem, but they are not a substitute for direct conversations with real car owners, and that gap is recorded here as open rather than hidden. Before any real-world use of TuneAhead, this is the first thing that should be done: interview 2–3 real multi-vehicle households about how they currently track maintenance, whether they've missed or delayed a service and what happened, and whether a consolidated, predictive alert would change how they handle it.
 
-| # | Contact (mock) | How they currently track maintenance | Missed/delayed service | Reaction to the idea |
-|---|---|---|---|---|
-| 1 | J.T. — parent, two-vehicle household | "Whichever car has the dashboard light on is the one I think about. The other one I just forget." | Delayed an oil change ~4,000 mi; oil was dirty but no damage. | "I'd use that — I have zero idea what's due on the car I'm *not* driving this week." |
-| 2 | R.A. — parent of two college-age drivers, three-vehicle household | Tracks her own car closely, but says **her college-age kids basically never think about maintenance on the cars she lets them use** — "they'll drive it until a light comes on or something makes a noise." | A kid drove over a year past a recommended tire rotation/alignment interval; needed new tires early from uneven wear. | "That's exactly the gap. I'd rather get the alert myself and tell them what to do." |
-| 3 | M.O. — single owner, long commute | Tries to "do math" from the last sticker in the window. | Missed a transmission service by thousands of miles — the interval is time-based and his driving isn't on a predictable schedule. | Liked the idea, wanted reassurance it wouldn't spam him with alerts for things that don't matter yet. |
-
-Respondent 2's pattern is why the Alert Service produces **one household-wide list**, addressed to the account the parent/owner holds, rather than one stream per driver (Section 6, Alert Service).
+The Alert Service's decision to produce **one household-wide alert list**, addressed to the account holder rather than split per driver (Section 6, Alert Service), follows from Section 2's stakeholder table — specifically that "other household drivers" are a secondary data source who are not expected to own the tracking responsibility themselves — but that design choice has not been validated against a real household's actual behavior, and should be revisited once real discovery happens.
 
 ---
 
@@ -234,7 +228,7 @@ Simulating a photo-captured reading at confidence 0.4 (below the 0.85 trust thre
 
 ### 7.3 What validation this report does *not* claim
 
-No non-technical test user was recruited to restate a prediction's rationale back (FR-09's Assignment-1-specified validation method); `test/alertService.test.js`'s explanation-content assertion is a reasonable automated proxy for "the explanation names real, checkable numbers," but it is not the same evidence as watching a real person read one aloud correctly. This is listed here rather than glossed over, consistent with Section 2.1's honesty about the still-mock discovery data.
+No non-technical test user was recruited to restate a prediction's rationale back (FR-09's Assignment-1-specified validation method); `test/alertService.test.js`'s explanation-content assertion is a reasonable automated proxy for "the explanation names real, checkable numbers," but it is not the same evidence as watching a real person read one aloud correctly. This is listed here rather than glossed over, consistent with Section 2.1's honesty about discovery still being an open item.
 
 ---
 
@@ -275,7 +269,7 @@ Carried forward and updated from the README:
 - **No real authentication** — the `x-household-id` header stands in for a logged-in session; a real deployment needs an actual identity layer.
 - **Two hardcoded vehicle models** (Honda Civic, Toyota RAV4) in a static schedule catalog, standing in for a real manufacturer-data integration (FR-02's planned external dependency).
 - **Simulated OCR confidence**, not a real vision/OCR API call (Section 4.3).
-- **The Section 2.1 stakeholder interviews are still mock placeholders** — the single largest "Problem Reality" gap in this submission, carried forward unresolved from Assignment 1 and 2.
+- **No stakeholder discovery interviews have been conducted** (Section 2.1) — the single largest "Problem Reality" gap in this submission.
 - **No hosted deployment** (Section header, above).
 - **Single-household-at-a-time scope**, by explicit design decision for this prototype — the architecture (Section 4) and data model (Section 5.2) are already household-scoped and do not assume this remains permanent.
 
@@ -294,4 +288,4 @@ Carried forward and updated from the README:
 
 - **Material AI assistance used:** this report, the architecture/sequence diagrams, the prototype's code, and its automated tests were drafted with Claude (Anthropic), working from the Assignment 1/2 reports, the Final Project brief, the Grading Criteria, and the Guide to Canonical Architectures.
 - **What was independently verified, not accepted on a "looks reasonable" basis (per the Section 6.3 boundary):** the Forecasting Engine's usage-rate and urgency math was checked against hand-computed expected values in `test/forecastingEngine.test.js` (the exact validation-question style specified in Assignment 1 Section 4); the Access Control logic was checked with explicit allow/deny/cross-household HTTP tests in `test/accessControl.test.js`; the full 34-test suite and the seed-data demo scenario were run and their actual output (not a predicted output) is what is reported in Section 7.
-- **What still requires real-world validation before any non-classroom use:** Section 2.1's stakeholder interviews (still mock), and FR-09's non-technical-user explainability check (Section 7.3) — neither was completed during this project.
+- **What still requires real-world validation before any non-classroom use:** Section 2.1's stakeholder discovery interviews (not yet conducted), and FR-09's non-technical-user explainability check (Section 7.3) — neither was completed during this project.
