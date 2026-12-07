@@ -7,11 +7,23 @@
 
 ---
 
+## At a Glance
+
+TuneAhead turns logged odometer readings into a single, prioritized "what's due and why" list across every vehicle a household owns, instead of per-vehicle dashboard lights and a static calendar schedule. The screenshot below is the actual running prototype, loaded from seed data — not a mockup:
+
+![Dashboard alerts panel, loaded from the demo seed data](images/dashboard_demo.png)
+
+- **Overdue and due-soon items surface first**, ranked above cosmetic items, regardless of which vehicle they belong to.
+- **Every alert explains itself** — the real interval, baseline mileage, current odometer, and computed usage rate, not a canned sentence.
+- **Low-confidence data is never silently trusted** — a flagged OCR reading or a sparse mileage history is labeled, not hidden.
+
+---
+
 ## 1. What this report is
 
 This is the Final Project submission for TuneAhead, the predictive-maintenance system scoped across Assignment 1 (Solution Design Report) and Assignment 2 (Solution Architecture and Design). Those two assignments produced a **plan**: a problem scenario, a requirements baseline (FR-01–FR-10, NFR-01–NFR-09), a selected architectural pattern, and a component-level design. This report documents what of that plan was actually **built, tested, and verified running**, and is explicit everywhere the implementation diverged from the plan.
 
-The sections below are organized to match the Final Project brief's required structure: Problem Scenario, Solution Architecture, Requirement Analysis, Solution Design, Implementation Process, Validation Evidence, and How the System Works. Sections 2–4 (Problem Scenario, Requirement Analysis) are carried forward from Assignment 1/2 — no new stakeholder evidence has changed them — and are condensed here; the full discovery/traceability write-up is in the Assignment 1/2 reports in this same repository's history. Sections 5 onward are new or substantially rewritten to describe the actual, working prototype.
+The sections below are organized to match the Final Project brief's required structure: Problem Scenario, Solution Architecture, Requirement Analysis, Solution Design, Implementation Process, Validation Evidence, and How the System Works. Sections 2–4 (Problem Scenario, Requirement Analysis) are carried forward from Assignment 1/2 — no new stakeholder evidence has changed them — and are condensed here; the full discovery/traceability write-up is in `docs/Assignment1_Solution_Design_Report.md` and `docs/Assignment2_Solution_Architecture_Report.md` in this same repository. Sections 5 onward are new or substantially rewritten to describe the actual, working prototype.
 
 ---
 

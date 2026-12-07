@@ -86,6 +86,17 @@ immediately without registering anything by hand. To see the "empty state"
 and the full register → log mileage flow, type a different household id
 (e.g. `hh_newuser`) into the top-right field and click **Load**.
 
+### Configuration
+
+The only configurable setting is the port the server listens on:
+
+```bash
+PORT=4000 npm start
+```
+
+Defaults to `3000` if unset. There is no other configuration (no API keys,
+no database connection string) — see *Why no dependencies?* below for why.
+
 ### Running the tests
 
 ```bash
