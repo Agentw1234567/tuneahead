@@ -1,0 +1,4 @@
+node_modules/
+src/data/db.json
+*.log
+.DS_Store

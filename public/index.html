@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TuneAhead — Household Maintenance Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⟳</span>
+      <span class="brand-name">TuneAhead</span>
+    </div>
+    <div class="household-switch">
+      <label for="householdInput">Household</label>
+      <input id="householdInput" type="text" value="hh_demo" />
+      <button id="loadHouseholdBtn" class="btn btn-ghost">Load</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-alerts">
+      <h2>Alerts <span class="muted">— prioritized across every vehicle</span></h2>
+      <p class="hint">Highest urgency and safety-relevant items first, regardless of which vehicle they belong to (FR-06).</p>
+      <div id="alertsList" class="alert-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Vehicles</h2>
+      <div id="vehiclesList" class="vehicle-list"></div>
+
+      <details class="add-form">
+        <summary>+ Register a vehicle</summary>
+        <form id="vehicleForm">
+          <label>Make/Model
+            <select id="vehicleCatalog"></select>
+          </label>
+          <label>Year
+            <input id="vehicleYear" type="number" min="1990" max="2030" value="2020" required />
+          </label>
+          <label>Current odometer (mi)
+            <input id="vehicleOdometer" type="number" min="0" value="0" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Register vehicle</button>
+          <p id="vehicleFormError" class="error"></p>
+        </form>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Log mileage</h2>
+      <form id="mileageForm">
+        <label>Vehicle
+          <select id="mileageVehicle"></select>
+        </label>
+        <label>Odometer reading (mi)
+          <input id="mileageReading" type="number" min="0" required />
+        </label>
+        <label class="checkbox-row">
+          <input id="mileageIsPhoto" type="checkbox" />
+          Simulate photo/OCR entry
+        </label>
+        <label id="ocrConfidenceRow" class="hidden">Simulated OCR confidence (0–1)
+          <input id="ocrConfidence" type="number" min="0" max="1" step="0.05" value="0.9" />
+        </label>
+        <button type="submit" class="btn btn-primary">Log mileage</button>
+        <p id="mileageFormError" class="error"></p>
+      </form>
+      <div id="needsConfirmation"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Record completed service</h2>
+      <form id="serviceForm">
+        <label>Vehicle
+          <select id="serviceVehicle"></select>
+        </label>
+        <label>Maintenance item
+          <select id="serviceItem"></select>
+        </label>
+        <label>Completed date
+          <input id="serviceDate" type="date" required />
+        </label>
+        <label>Mileage at service (mi)
+          <input id="serviceMileage" type="number" min="0" required />
+        </label>
+        <label>Recorded by
+          <select id="serviceRecordedBy">
+            <option value="owner">Owner</option>
+            <option value="mechanic">Mechanic</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Record service</button>
+        <p id="serviceFormError" class="error"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Prototype for CEN 4010 Final Project — predictions are advisory only; this system never books, cancels, or pays for service automatically (NFR-04).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
